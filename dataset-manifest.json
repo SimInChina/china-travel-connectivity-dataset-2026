@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "domain": "siminchina.com",
+  "brand": "SimInChina",
+  "slug": "china-travel-connectivity-dataset-2026",
+  "title": "China Travel Connectivity Dataset (2026)",
+  "description": "CC BY 4.0 dataset of 12 China connectivity plans (8 travel eSIMs, 2 physical +86 SIMs, 2 pocket Wi-Fi), 15 home-carrier roaming schedules (26 tiers), 20 China app +86 requirements, and 35 smartphone hardware eSIM/VoLTE profiles.",
+  "category": "Travel Telecom & Mobile Connectivity Reference",
+  "license": "cc-by-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "zenodo_doi": "10.5281/zenodo.25662269",
+  "target_url": "https://siminchina.com/",
+  "related_urls": [
+    "https://siminchina.com/",
+    "https://siminchina.com/llms-full.txt",
+    "https://siminchina.com/esim",
+    "https://siminchina.com/sim-card",
+    "https://siminchina.com/esim/with-phone-number",
+    "https://siminchina.com/guides/whatsapp-in-china",
+    "https://siminchina.com/tools/esim-vs-roaming",
+    "https://siminchina.com/editorial-policy"
+  ],
+  "keywords": [
+    "china-esim",
+    "china-sim-card",
+    "international-roaming",
+    "exit-ip-routing",
+    "plus86-apps",
+    "smartphone-volte",
+    "travel-connectivity"
+  ],
+  "creators": [
+    {
+      "name": "SimInChina Research Desk",
+      "affiliation": "SimInChina (siminchina.com)"
+    }
+  ],
+  "record_counts": {
+    "master_rows": 93,
+    "connectivity_plans": 12,
+    "travel_esims": 8,
+    "physical_sims": 2,
+    "pocket_wifi": 2,
+    "roaming_carriers": 15,
+    "roaming_tariff_tiers": 26,
+    "china_apps": 20,
+    "smartphone_devices": 35
+  },
+  "files": [
+    "README.md",
+    "data.csv",
+    "data.jsonl",
+    "CHANGELOG.md",
+    "DATA_DICTIONARY.md",
+    "CITATION.cff",
+    "datapackage.json",
+    "dataset-manifest.json",
+    "hf-space/index.html",
+    "wikidata-item.json",
+    "tables/plans.csv",
+    "tables/roaming-carriers.csv",
+    "tables/china-apps.csv",
+    "tables/devices.csv",
+    "jsonl/plans.jsonl",
+    "jsonl/roaming-carriers.jsonl",
+    "jsonl/china-apps.jsonl",
+    "jsonl/devices.jsonl"
+  ],
+  "created_at": "2026-12-26T15:50:00.000Z"
+}

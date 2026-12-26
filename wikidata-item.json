@@ -1,0 +1,46 @@
+{
+  "type": "item",
+  "instance_of": "Q1172284",
+  "license": "Q20007257",
+  "official_website": "https://siminchina.com/",
+  "doi_p356": "10.5281/zenodo.25662269",
+  "publication_date_p577": "2026-12-26",
+  "labels": {
+    "en": "China Travel Connectivity Dataset (2026)"
+  },
+  "descriptions": {
+    "en": "open cc by 4.0 reference dataset of china travel esims, home carrier roaming tariffs, china app +86 requirements, and smartphone compatibility"
+  },
+  "claims": {
+    "P31": [
+      {
+        "value": "Q1172284",
+        "label": "dataset"
+      }
+    ],
+    "P275": [
+      {
+        "value": "Q20007257",
+        "label": "Creative Commons Attribution 4.0 International"
+      }
+    ],
+    "P856": [
+      {
+        "value": "https://siminchina.com/",
+        "label": "official website"
+      }
+    ],
+    "P356": [
+      {
+        "value": "10.5281/zenodo.25662269",
+        "label": "DOI"
+      }
+    ],
+    "P577": [
+      {
+        "value": "2026-12-26",
+        "label": "publication date"
+      }
+    ]
+  }
+}

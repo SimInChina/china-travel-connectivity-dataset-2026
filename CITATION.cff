@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this dataset in research, benchmarks, or travel software, please cite it using the metadata below."
+type: dataset
+title: "China Travel Connectivity Dataset (2026)"
+version: "0.1.0"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25662269"
+license: CC-BY-4.0
+url: "https://siminchina.com/"
+abstract: "Open CC BY 4.0 structured dataset covering 12 China connectivity plans (8 travel eSIMs, 2 mainland physical +86 SIM cards, and 2 overseas-routed pocket Wi-Fi options), 15 home-carrier international roaming schedules across US/UK/AU/SG/MY, a 20-app China +86 phone-number requirement matrix, and 35 smartphone hardware eSIM/VoLTE compatibility profiles verified as of 2026-12-25."
+authors:
+  - name: "SimInChina Research Desk"
+    website: "https://siminchina.com/"
+keywords:
+  - "china-esim"
+  - "china-travel-connectivity"
+  - "international-roaming"
+  - "exit-ip-routing"
+  - "plus86-app-matrix"
+  - "smartphone-esim-compatibility"
+  - "volte"
+references:
+  - type: generic
+    title: "SimInChina Full Machine-Readable China Connectivity Reference (llms-full.txt)"
+    url: "https://siminchina.com/llms-full.txt"

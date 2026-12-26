@@ -1,0 +1,531 @@
+{
+  "profile": "tabular-data-package",
+  "name": "china-travel-connectivity-dataset-2026",
+  "title": "China Travel Connectivity Dataset (2026)",
+  "version": "0.1.0",
+  "description": "CC BY 4.0 open reference dataset documenting 12 China connectivity options (8 travel eSIMs, 2 mainland +86 physical SIMs, 2 pocket Wi-Fi devices), 15 home-carrier roaming schedules (26 tiers), 20 China app +86 requirements, and 35 smartphone hardware/eSIM/VoLTE profiles.",
+  "homepage": "https://siminchina.com/",
+  "created": "2026-12-26T00:00:00Z",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "SimInChina Research Desk",
+      "role": "author",
+      "path": "https://siminchina.com/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SimInChina Primary Reference",
+      "path": "https://siminchina.com/"
+    },
+    {
+      "title": "SimInChina Machine-Readable Catalog (llms-full.txt)",
+      "path": "https://siminchina.com/llms-full.txt"
+    },
+    {
+      "title": "SimInChina Editorial Policy & Evidence Standards",
+      "path": "https://siminchina.com/editorial-policy"
+    }
+  ],
+  "keywords": [
+    "china-esim",
+    "china-sim-card",
+    "international-roaming",
+    "exit-ip-routing",
+    "plus86-apps",
+    "smartphone-volte",
+    "travel-telecom"
+  ],
+  "resources": [
+    {
+      "name": "master-provenance-ledger",
+      "path": "data.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Unified 9-column provenance dataset (93 records across plans, roaming carriers, China apps, and devices).",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "entity_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "source_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "last_checked",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "connectivity-plans",
+      "path": "tables/plans.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "12 China connectivity plans: 8 travel eSIMs, 2 mainland physical +86 SIMs, and 2 pocket Wi-Fi services.",
+      "schema": {
+        "fields": [
+          {
+            "name": "plan_id",
+            "type": "string"
+          },
+          {
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "name": "brand",
+            "type": "string"
+          },
+          {
+            "name": "plan_name",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "tiers_summary",
+            "type": "string"
+          },
+          {
+            "name": "min_daily_usd",
+            "type": "string"
+          },
+          {
+            "name": "max_daily_usd",
+            "type": "string"
+          },
+          {
+            "name": "exit_ip_country",
+            "type": "string"
+          },
+          {
+            "name": "sim_mcc_code",
+            "type": "string"
+          },
+          {
+            "name": "access_google",
+            "type": "string"
+          },
+          {
+            "name": "access_whatsapp",
+            "type": "string"
+          },
+          {
+            "name": "access_instagram",
+            "type": "string"
+          },
+          {
+            "name": "access_tiktok",
+            "type": "string"
+          },
+          {
+            "name": "access_chatgpt",
+            "type": "string"
+          },
+          {
+            "name": "access_claude",
+            "type": "string"
+          },
+          {
+            "name": "access_zoom",
+            "type": "string"
+          },
+          {
+            "name": "cn_local_app_latency",
+            "type": "string"
+          },
+          {
+            "name": "hotspot_allowed",
+            "type": "string"
+          },
+          {
+            "name": "hotspot_fup_spec",
+            "type": "string"
+          },
+          {
+            "name": "phone_number_included",
+            "type": "string"
+          },
+          {
+            "name": "phone_prefix",
+            "type": "string"
+          },
+          {
+            "name": "can_receive_cn_sms",
+            "type": "string"
+          },
+          {
+            "name": "can_make_cn_voice",
+            "type": "string"
+          },
+          {
+            "name": "requires_hk_ofca_kyc",
+            "type": "string"
+          },
+          {
+            "name": "requires_cn_passport_in_person",
+            "type": "string"
+          },
+          {
+            "name": "can_activate_on_mainland_wifi",
+            "type": "string"
+          },
+          {
+            "name": "scenario_role",
+            "type": "string"
+          },
+          {
+            "name": "is_direct_benchmark",
+            "type": "string"
+          },
+          {
+            "name": "evidence_tier",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "type": "string"
+          },
+          {
+            "name": "last_checked",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "plan_id"
+      }
+    },
+    {
+      "name": "home-carrier-roaming",
+      "path": "tables/roaming-carriers.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "26 international roaming tariff tiers across 15 home carriers in US, UK, AU, SG, and MY.",
+      "schema": {
+        "fields": [
+          {
+            "name": "carrier_id",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "name": "carrier_name",
+            "type": "string"
+          },
+          {
+            "name": "tier_name",
+            "type": "string"
+          },
+          {
+            "name": "supported_in_china",
+            "type": "string"
+          },
+          {
+            "name": "included_high_speed_gb",
+            "type": "string"
+          },
+          {
+            "name": "daily_rate_local",
+            "type": "string"
+          },
+          {
+            "name": "daily_rate_usd",
+            "type": "string"
+          },
+          {
+            "name": "cycle_cap_usd",
+            "type": "string"
+          },
+          {
+            "name": "throttle_speed_kbps",
+            "type": "string"
+          },
+          {
+            "name": "breakeven_days_vs_esim",
+            "type": "string"
+          },
+          {
+            "name": "exit_ip_country",
+            "type": "string"
+          },
+          {
+            "name": "tiktok_chatgpt_work",
+            "type": "string"
+          },
+          {
+            "name": "roaming_suspension_warning_days",
+            "type": "string"
+          },
+          {
+            "name": "pass_options",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "type": "string"
+          },
+          {
+            "name": "last_checked",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "china-apps-plus86-matrix",
+      "path": "tables/china-apps.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "20 China travel apps scored for +86 phone-number requirements and Alipay/WeChat mini-program workarounds.",
+      "schema": {
+        "fields": [
+          {
+            "name": "app_id",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "chinese_name",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "plus86_need_level",
+            "type": "string"
+          },
+          {
+            "name": "standalone_app_foreign_number",
+            "type": "string"
+          },
+          {
+            "name": "mini_program_bypass_available",
+            "type": "string"
+          },
+          {
+            "name": "mini_program_host_app",
+            "type": "string"
+          },
+          {
+            "name": "mini_program_summary",
+            "type": "string"
+          },
+          {
+            "name": "recommended_alternative",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "type": "string"
+          },
+          {
+            "name": "last_checked",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "app_id"
+      }
+    },
+    {
+      "name": "device-hardware-profiles",
+      "path": "tables/devices.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "35 smartphone hardware compatibility records covering travel eSIM, physical slots, Mainland carrier eSIM whitelists, and VoLTE.",
+      "schema": {
+        "fields": [
+          {
+            "name": "device_id",
+            "type": "string"
+          },
+          {
+            "name": "brand",
+            "type": "string"
+          },
+          {
+            "name": "model_name",
+            "type": "string"
+          },
+          {
+            "name": "model_numbers",
+            "type": "string"
+          },
+          {
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "name": "supports_travel_esim",
+            "type": "string"
+          },
+          {
+            "name": "has_physical_sim_slot",
+            "type": "string"
+          },
+          {
+            "name": "physical_sim_slots",
+            "type": "string"
+          },
+          {
+            "name": "supports_mainland_carrier_esim",
+            "type": "string"
+          },
+          {
+            "name": "carrier_lock_risk",
+            "type": "string"
+          },
+          {
+            "name": "china_volte_status",
+            "type": "string"
+          },
+          {
+            "name": "china_5g_bands_support",
+            "type": "string"
+          },
+          {
+            "name": "recommended_carrier_in_china",
+            "type": "string"
+          },
+          {
+            "name": "risk_level",
+            "type": "string"
+          },
+          {
+            "name": "recommendation",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "type": "string"
+          },
+          {
+            "name": "last_checked",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "device_id"
+      }
+    },
+    {
+      "name": "master-jsonl",
+      "path": "data.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "description": "JSON Lines mirror of master provenance table."
+    },
+    {
+      "name": "plans-jsonl",
+      "path": "jsonl/plans.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "roaming-carriers-jsonl",
+      "path": "jsonl/roaming-carriers.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "china-apps-jsonl",
+      "path": "jsonl/china-apps.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "devices-jsonl",
+      "path": "jsonl/devices.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8"
+    }
+  ]
+}

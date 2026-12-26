@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>China Travel Connectivity Dataset (2026) — Reference Lookup</title>
+  <style>
+    :root { --bg: #f5f8fa; --card: #ffffff; --ink: #0f172a; --muted: #475569; --line: #cbd5e1; --accent: #0f766e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    main { max-width: 1160px; margin: 32px auto; padding: 0 20px; }
+    header { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; font-size: 1.45rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    input, select { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 0.95rem; }
+    input { flex: 1 1 300px; }
+    .table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 600; white-space: nowrap; }
+    a { color: var(--accent); }
+    .status { font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>China Travel Connectivity Dataset (2026)</h1>
+      <div class="meta">
+        <span>License: CC BY 4.0</span>
+        <span>DOI: <code>10.5281/zenodo.25662269</code></span>
+        <span>Primary Reference: <a href="https://siminchina.com/">siminchina.com</a></span>
+        <span>Machine-Readable Index: <a href="https://siminchina.com/llms-full.txt">llms-full.txt</a></span>
+      </div>
+    </header>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Filter 93 records by plan, carrier, China app, phone model, MCC, or VoLTE..." aria-label="Search dataset rows">
+      <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+    </div>
+    <div id="status" class="status">Loading data.csv...</div>
+    <div class="table-wrap">
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    function parseCsvText(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else inQuotes = false; }
+          else cell += c;
+        } else if (c === '"') inQuotes = true;
+        else if (c === ',') { row.push(cell); cell = ''; }
+        else if (c === '\r' || c === '\n') {
+          if (c === '\r' && text[i + 1] === '\n') i++;
+          row.push(cell); rows.push(row); row = []; cell = '';
+        } else cell += c;
+      }
+      if (cell.length || row.length) { row.push(cell); rows.push(row); }
+      return rows.filter((r) => !(r.length === 1 && r[0].trim() === ''));
+    }
+
+    async function loadCsv() {
+      for (const relPath of ['./data.csv', '../data.csv']) {
+        try {
+          const res = await fetch(relPath);
+          if (res.ok) return await res.text();
+        } catch {}
+      }
+      throw new Error('Unable to load data.csv');
+    }
+
+    loadCsv().then((raw) => {
+      const rows = parseCsvText(raw);
+      const headers = rows[0] || [];
+      const data = rows.slice(1);
+      const thead = document.getElementById('thead');
+      const tbody = document.getElementById('tbody');
+      const qEl = document.getElementById('q');
+      const catEl = document.getElementById('cat');
+      const statusEl = document.getElementById('status');
+
+      thead.innerHTML = '<tr>' + headers.map((h) => '<th>' + h.replace(/</g, '&lt;') + '</th>').join('') + '</tr>';
+      const catIdx = headers.indexOf('category');
+      const srcIdx = headers.indexOf('source_url');
+      if (catIdx >= 0) {
+        const cats = Array.from(new Set(data.map((r) => r[catIdx]).filter(Boolean))).sort();
+        for (const c of cats) {
+          const opt = document.createElement('option');
+          opt.value = c; opt.textContent = c;
+          catEl.appendChild(opt);
+        }
+      }
+
+      function render() {
+        const q = qEl.value.trim().toLowerCase();
+        const cat = catEl.value;
+        const filtered = data.filter((r) => {
+          if (cat && catIdx >= 0 && r[catIdx] !== cat) return false;
+          if (q && !r.some((v) => String(v || '').toLowerCase().includes(q))) return false;
+          return true;
+        });
+        statusEl.textContent = 'Showing ' + filtered.length + ' of ' + data.length + ' verified records';
+        tbody.innerHTML = filtered.map((r) => '<tr>' + headers.map((_, idx) => {
+          const v = String(r[idx] ?? '');
+          const esc = v.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+          if (idx === srcIdx && /^https?:\/\//i.test(v)) {
+            return '<td><a href="' + esc + '" target="_blank" rel="noopener">' + esc + '</a></td>';
+          }
+          return '<td>' + esc + '</td>';
+        }).join('') + '</tr>').join('');
+      }
+
+      qEl.addEventListener('input', render);
+      catEl.addEventListener('change', render);
+      render();
+    }).catch((err) => {
+      document.getElementById('status').textContent = err.message;
+    });
+  </script>
+</body>
+</html>
